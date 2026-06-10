@@ -4,19 +4,34 @@
     ViewData["Title"] = "Thêm danh mục";
 }
 
-<h1>Thêm danh mục mới</h1>
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0"><i class="bi bi-plus-circle"></i> Thêm danh mục mới</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Add">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 
-<form asp-action="Add">
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label fw-bold">Tên danh mục</label>
+                            <input asp-for="Name" class="form-control" placeholder="Nhập tên danh mục (ví dụ: Điện thoại, Laptop...)" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
 
-    <div class="mb-3">
-        <label asp-for="Name" class="form-label">Tên danh mục</label>
-        <input asp-for="Name" class="form-control" placeholder="Nhập tên danh mục (ví dụ: Điện thoại, Laptop...)" />
-        <span asp-validation-for="Name" class="text-danger"></span>
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-check-circle"></i> Thêm mới
+                            </button>
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="bi bi-x-circle"></i> Quay lại danh sách
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
-
-    <div class="mb-3">
-        <button type="submit" class="btn btn-primary">Thêm mới</button>
-        <a asp-action="Index" class="btn btn-secondary">Quay lại danh sách</a>
-    </div>
-</form>
+</div>

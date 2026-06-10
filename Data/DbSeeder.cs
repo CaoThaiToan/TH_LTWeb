@@ -1,4 +1,8 @@
-﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.DependencyInjection;
+using BaiTapThucHanh.Models;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace BaiTapThucHanh.Data
 {
@@ -6,9 +10,10 @@ namespace BaiTapThucHanh.Data
     {
         public static async Task SeedRolesAndAdminAsync(IServiceProvider serviceProvider)
         {
-            // Lấy các dịch vụ quản lý User và Role từ hệ thống
+            // Lấy các dịch vụ từ hệ thống
             var roleManager = serviceProvider.GetRequiredService<RoleManager<IdentityRole>>();
             var userManager = serviceProvider.GetRequiredService<UserManager<IdentityUser>>();
+            var context = serviceProvider.GetRequiredService<AppDbContext>();
 
             // 1. Tạo vai trò Admin nếu chưa tồn tại dưới DB
             if (!await roleManager.RoleExistsAsync("Admin"))
@@ -17,7 +22,7 @@ namespace BaiTapThucHanh.Data
             }
 
             // 2. Tạo tài khoản Admin mẫu
-            string adminEmail = "admin@huy88.com";
+            string adminEmail = "admin@gmail.com";
             var adminUser = await userManager.FindByEmailAsync(adminEmail);
 
             if (adminUser == null)
@@ -36,6 +41,18 @@ namespace BaiTapThucHanh.Data
                     // Gán quyền Admin cho tài khoản này
                     await userManager.AddToRoleAsync(newAdmin, "Admin");
                 }
+            }
+
+            // 3. Tự động thêm một số danh mục mẫu nếu bảng Categories đang trống
+            if (!context.Categories.Any())
+            {
+                context.Categories.AddRange(
+                    new Category { Name = "Điện thoại" },
+                    new Category { Name = "Laptop" },
+                    new Category { Name = "Phụ kiện" },
+                    new Category { Name = "Âm thanh" }
+                );
+                await context.SaveChangesAsync();
             }
         }
     }

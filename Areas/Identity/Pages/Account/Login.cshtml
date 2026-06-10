@@ -1,0 +1,48 @@
+@page
+@model LoginModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-warning text-dark text-center py-3" style="border-radius: 12px 12px 0 0;">
+                    <h3 class="mb-0 fw-bold"><i class="bi bi-box-arrow-in-right me-2"></i>Đăng Nhập</h3>
+                    <p class="mb-0 small text-dark-50">Đăng nhập tài khoản để tiếp tục mua hàng</p>
+                </div>
+                <div class="card-body p-4">
+                    <form id="account" method="post">
+                        <div asp-validation-summary="All" class="text-danger small mb-3"></div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Email" class="form-control" placeholder="name@example.com" />
+                            <label asp-for="Input.Email">Địa chỉ Email</label>
+                            <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Password" class="form-control" type="password" placeholder="Mật khẩu" />
+                            <label asp-for="Input.Password">Mật khẩu</label>
+                            <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3 form-check d-flex align-items-center gap-2">
+                            <input class="form-check-input" asp-for="Input.RememberMe" />
+                            <label class="form-check-label" asp-for="Input.RememberMe">Ghi nhớ đăng nhập</label>
+                        </div>
+
+                        <button id="login-submit" type="submit" class="btn btn-warning w-100 py-3 rounded-pill shadow-sm fw-bold">
+                            Đăng Nhập
+                        </button>
+                    </form>
+                </div>
+                <div class="card-footer text-center bg-light py-3" style="border-radius: 0 0 12px 12px;">
+                    <span class="text-muted">Chưa có tài khoản?</span> 
+                    <a asp-page="./Register" class="fw-bold text-decoration-none">Đăng ký ngay</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

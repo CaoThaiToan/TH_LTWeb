@@ -36,6 +36,15 @@ builder.Services.AddRazorPages();
 // Thêm các dịch vụ hỗ trợ mô hình MVC (Controller & Views)
 builder.Services.AddControllersWithViews();
 
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
+builder.Services.AddHttpContextAccessor();
+
 var app = builder.Build();
 
 // =========================================================================
@@ -64,6 +73,7 @@ app.UseStaticFiles(new StaticFileOptions
 // ----------------------------------
 
 app.UseRouting();
+app.UseSession();
 
 // BẮT BUỘC: Phải kích hoạt Authentication (Xác thực danh tính) TRƯỚC Authorization (Cấp quyền)
 app.UseAuthentication();

@@ -4,77 +4,72 @@
     ViewData["Title"] = "Danh sách sản phẩm";
 }
 
-<h2 class="mb-4">Danh sách sản phẩm</h2>
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Danh sách sản phẩm</h2>
+        <a asp-action="Add" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Thêm sản phẩm mới
+        </a>
+    </div>
 
-<p>
-    <a asp-action="Add" class="btn btn-success">
-        <i class="bi bi-plus-circle"></i> Thêm sản phẩm mới
-    </a>
-</p>
-
-<table class="table table-bordered table-hover align-middle">
-    <thead class="table-light text-center">
-        <tr>
-            <th style="width: 20%;">Tên sản phẩm</th>
-            <th style="width: 15%;">Hình ảnh</th>
-            <th style="width: 15%;">Danh mục</th>
-            <th style="width: 15%;">Giá bán</th>
-            <th style="width: 15%;">Mô tả</th>
-            <th style="width: 20%;">Hành động</th>
-        </tr>
-    </thead>
-    <tbody>
-        @if (Model != null && Model.Any())
-        {
+    @if (Model != null && Model.Any())
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
             @foreach (var product in Model)
             {
-                <tr>
-                    <td class="fw-bold">@product.Name</td>
-                    <td class="text-center">
-                        @if (!string.IsNullOrEmpty(product.ImageUrl))
-                        {
-                            <img src="/images/@product.ImageUrl" width="80" height="80" class="img-thumbnail" style="object-fit: cover;" alt="@product.Name" />
-                        }
-                        else
-                        {
-                            <span class="text-muted text-italic" style="font-size: 0.85rem;">Không có ảnh</span>
-                        }
-                    </td>
-
-                    <td class="text-center">
-                        @if (product.Category != null)
-                        {
-                            <span class="badge bg-secondary px-3 py-2">@product.Category.Name</span>
-                        }
-                        else
-                        {
-                            <span class="text-muted small">Chưa phân loại</span>
-                        }
-                    </td>
-
-                    <td class="text-end text-danger fw-bold">
-                        @product.Price.ToString("#,##0") VNĐ
-                    </td>
-                    <td>
-                        <span class="text-truncate d-inline-block" style="max-width: 180px;" title="@product.Description">
-                            @product.Description
-                        </span>
-                    </td>
-                    <td class="text-center">
-                        <div class="btn-group" role="group">
-                            <a asp-action="Display" asp-route-id="@product.Id" class="btn btn-info btn-sm text-white">Xem</a>
-                            <a asp-action="Update" asp-route-id="@product.Id" class="btn btn-warning btn-sm text-white mx-1">Sửa</a>
-                            <a asp-action="Delete" asp-route-id="@product.Id" class="btn btn-danger btn-sm">Xóa</a>
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <div class="text-center bg-light p-3" style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                            @if (!string.IsNullOrEmpty(product.ImageUrl))
+                            {
+                                <img src="/images/@product.ImageUrl" class="img-fluid" style="max-height: 100%; max-width: 100%; object-fit: contain;" alt="@product.Name" />
+                            }
+                            else
+                            {
+                                <div class="text-muted text-center">
+                                    <i class="bi bi-image" style="font-size: 3rem; color: #ccc;"></i><br />
+                                    <span style="font-size: 0.85rem;">Không có ảnh</span>
+                                </div>
+                            }
                         </div>
-                    </td>
-                </tr>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">@product.Name</h5>
+
+                            @if (product.Category != null)
+                            {
+                                <span class="badge bg-secondary px-2 py-1 mb-2">@product.Category.Name</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-light text-muted border px-2 py-1 mb-2">Chưa phân loại</span>
+                            }
+
+                            <p class="card-text text-muted small">@product.Description</p>
+                            <p class="text-danger fw-bold fs-5">@product.Price.ToString("#,##0") VNĐ</p>
+                        </div>
+                        <div class="card-footer bg-white border-top">
+                            <div class="btn-group w-100" role="group">
+                                <a asp-action="Display" asp-route-id="@product.Id" class="btn btn-info btn-sm text-white">
+                                    <i class="bi bi-eye"></i> Xem
+                                </a>
+                                <a asp-action="Update" asp-route-id="@product.Id" class="btn btn-warning btn-sm text-white">
+                                    <i class="bi bi-pencil"></i> Sửa
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@product.Id" class="btn btn-danger btn-sm">
+                                    <i class="bi bi-trash"></i> Xóa
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             }
-        }
-        else
-        {
-            <tr>
-                <td colspan="6" class="text-center text-muted p-4">Hiện chưa có sản phẩm nào trong hệ thống.</td>
-            </tr>
-        }
-    </tbody>
-</table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center py-5">
+            <i class="bi bi-inbox" style="font-size: 2rem;"></i>
+            <p class="fs-5 mt-3 mb-0">Hiện chưa có sản phẩm nào trong hệ thống.</p>
+        </div>
+    }
+</div>
